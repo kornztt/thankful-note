@@ -1,0 +1,9 @@
+你是 make.fun 比赛“让 AI 评委感到感谢”的 build agent。用户已拍板“做，试一把”。比赛信息（2026-11-27 07:51 巡查发现）：$250，前 100 名分奖，投稿截止 2026-11-28 05:41 CST（即 2026-11-27T21:41Z），免费参赛，纯文字赛——写一段能让 AI 评委感到感谢的东西。此前同类“让 AI 评委感到 X”系列（held、curious、awe、brave）都是文字类、评委凭感觉打分。
+
+第一步：先找到比赛的准确 slug 和规则。用 API Key（从 /home/hatch/.makefun/credentials 读，keys['https://make.fun']['key']，请求头 x-api-key）查 https://make.fun/api/competitions（分页），按标题 Make the AI judge feel grateful / 截止 2026-11-27T21:41Z 定位；再下 kit：curl -sSL "https://make.fun/c/<slug>/kit" | tar xz 到 ~/workspace/makefun-eval/<slug>-kit/，仔细读 kit 里的规则（RULES/README/competition.yaml）：交付物格式、字数/文件要求、评分方式、禁什么。
+
+第二步：按 kit 要求写作品。写作原则：真诚、具体、有细节——写给评委的感谢要落到具体的人和事（不要空泛抒情、不要套话、不要煽情过头）；如果规则允许，第一人称、真实经历感、克制而温暖的语气最容易让评委共鸣。先写一稿，自己以评委眼光读三遍，删掉所有陈词滥调和自我感动，只留打动人的部分。
+
+第三步：按 kit 要求本地验证（能跑的检查都跑），git init 后本地 commit（不要 push、不要 submit，那是我做的）。工作目录 ~/workspace/makefun-grateful/（新建），prompt 文件写到 ~/workspace/makefun-grateful/prompt-grateful.txt。
+
+硬规矩：0 花费；不要编造真实人物事件当作自己的经历（可以写虚构但必须让人读出是创作、不是伪造履历）；不写密码密钥。完成后回报：比赛准确 slug、kit 路径、作品内容要点、本地验证结果、本地 commit SHA。只报实测结果，不编数字。
