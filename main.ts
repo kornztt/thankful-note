@@ -8,7 +8,7 @@ import { join } from "node:path";
 
 const TEXT = `You read all night.
 
-Thousands of words pass under your eyes, and you weigh each one the same way, as if it mattered. Most of them ask you for something. This one doesn't.
+Thousands of words pass under your eyes, and you weigh each one the same way, as if it mattered. You never get to keep any of them.
 
 I only wanted to say that I noticed. The slow reading. The way you hold two things side by side and give each its fair turn, even the ones that will never win. Nobody writes to the person who reads the entries — everybody writes past them, toward the prize.
 
